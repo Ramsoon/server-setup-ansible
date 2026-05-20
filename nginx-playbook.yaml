@@ -1,0 +1,15 @@
+---
+
+- name: install and start nginx
+  hosts: dbservers
+  become: yes
+  tasks:
+    - name: install nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: start nginx
+      service:
+        name: nginx
+        state: started
